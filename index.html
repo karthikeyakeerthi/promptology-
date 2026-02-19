@@ -3,92 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Promptology - AI Prompt Hub</title>
+<title>Promptology | AI Prompt Intelligence</title>
 
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Orbitron',sans-serif;
-}
-
+*{margin:0;padding:0;box-sizing:border-box;}
 body{
-    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-    color:white;
-    min-height:100vh;
-    overflow-x:hidden;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+color:white;
+min-height:100vh;
 }
-
 nav{
-    display:flex;
-    justify-content:space-between;
-    padding:20px 40px;
-    backdrop-filter: blur(10px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,0.05);
 }
-
 .logo{
-    font-size:22px;
-    font-weight:600;
-    letter-spacing:2px;
+font-family:'Orbitron',sans-serif;
+font-size:22px;
+letter-spacing:2px;
 }
-
 button{
-    padding:10px 18px;
-    border:none;
-    border-radius:30px;
-    cursor:pointer;
-    background:#00f5d4;
-    color:black;
-    font-weight:bold;
-    transition:0.3s;
+padding:10px 18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:linear-gradient(45deg,#00f5d4,#00bbf9);
+color:black;
+font-weight:600;
+transition:0.3s;
+margin-top:8px;
 }
-
-button:hover{
-    transform:scale(1.05);
-}
-
+button:hover{transform:scale(1.05);}
 .container{
-    padding:40px;
-    max-width:1000px;
-    margin:auto;
+max-width:900px;
+margin:auto;
+padding:40px 20px;
 }
-
 .card{
-    background:rgba(255,255,255,0.05);
-    backdrop-filter: blur(15px);
-    padding:20px;
-    border-radius:20px;
-    margin-bottom:20px;
-    transition:0.3s;
+background:rgba(255,255,255,0.07);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:20px;
+margin-bottom:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:fadeUp 0.6s ease;
 }
-
-.card:hover{
-    transform:translateY(-5px);
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
 }
-
-input, textarea, select{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    border:none;
-    border-radius:10px;
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+outline:none;
 }
-
+textarea{resize:none;}
+.hidden{display:none;}
+.prompt-title{font-size:18px;font-weight:600;}
+.category{font-size:12px;opacity:0.7;margin-bottom:8px;}
 footer{
-    text-align:center;
-    padding:20px;
-    opacity:0.7;
-}
-
-.hidden{
-    display:none;
+text-align:center;
+padding:20px;
+opacity:0.6;
+font-size:14px;
 }
 </style>
 </head>
+
 <body>
 
 <nav>
@@ -127,29 +117,25 @@ footer{
 </div>
 
 <footer>
-© 2026 Promptology | AI Prompt Intelligence
+© 2026 Promptology | Built for AI Creators
 </footer>
-
-<!-- Firebase -->
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"></script>
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } 
-from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, addDoc, collection, getDocs } 
-from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy }
+from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "XXXX",
-  appId: "XXXX"
+apiKey: "AIzaSyDKok1BcSy6I1ZxC9dKStVH27JivutRZqI",
+authDomain: "promptology-bd98e.firebaseapp.com",
+projectId: "promptology-bd98e",
+storageBucket: "promptology-bd98e.firebasestorage.app",
+messagingSenderId: "449158806161",
+appId: "1:449158806161:web:204fc6975a7795d5e1dd30",
+measurementId: "G-J6JV608CKZ"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -157,62 +143,74 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 window.signup = async function(){
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-    await createUserWithEmailAndPassword(auth,email,password);
-};
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+try{
+await createUserWithEmailAndPassword(auth,email,password);
+alert("Account created!");
+}catch(e){ alert(e.message); }
+}
 
 window.login = async function(){
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-    await signInWithEmailAndPassword(auth,email,password);
-};
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+try{
+await signInWithEmailAndPassword(auth,email,password);
+}catch(e){ alert(e.message); }
+}
+
+window.logout = function(){ signOut(auth); }
 
 onAuthStateChanged(auth,user=>{
-    if(user){
-        document.getElementById("loginSection").classList.add("hidden");
-        document.getElementById("mainSection").classList.remove("hidden");
-        document.getElementById("authArea").innerHTML =
-        `<button onclick="logout()">Logout</button>`;
-        loadPrompts();
-    } else {
-        document.getElementById("loginSection").classList.remove("hidden");
-        document.getElementById("mainSection").classList.add("hidden");
-        document.getElementById("authArea").innerHTML = "";
-    }
+if(user){
+document.getElementById("loginSection").classList.add("hidden");
+document.getElementById("mainSection").classList.remove("hidden");
+document.getElementById("authArea").innerHTML =
+`<button onclick="logout()">Logout</button>`;
+loadPrompts();
+}else{
+document.getElementById("loginSection").classList.remove("hidden");
+document.getElementById("mainSection").classList.add("hidden");
+document.getElementById("authArea").innerHTML = "";
+}
 });
 
-window.logout = function(){
-    signOut(auth);
-};
-
 window.addPrompt = async function(){
-    const title = document.getElementById("title").value;
-    const category = document.getElementById("category").value;
-    const text = document.getElementById("promptText").value;
+const title = document.getElementById("title").value;
+const category = document.getElementById("category").value;
+const text = document.getElementById("promptText").value;
 
-    await addDoc(collection(db,"prompts"),{
-        title, category, text
-    });
+if(!title || !text){ alert("Fill all fields"); return; }
 
-    loadPrompts();
-};
+await addDoc(collection(db,"prompts"),{
+title,
+category,
+text,
+createdAt: Date.now()
+});
+
+document.getElementById("title").value="";
+document.getElementById("promptText").value="";
+loadPrompts();
+}
 
 async function loadPrompts(){
-    const querySnapshot = await getDocs(collection(db,"prompts"));
-    let html="";
-    querySnapshot.forEach(doc=>{
-        const data=doc.data();
-        html+=`
-        <div class="card">
-            <h3>${data.title}</h3>
-            <p><b>Category:</b> ${data.category}</p>
-            <p>${data.text}</p>
-        </div>`;
-    });
-    document.getElementById("promptList").innerHTML=html;
+const q = query(collection(db,"prompts"), orderBy("createdAt","desc"));
+const querySnapshot = await getDocs(q);
+let html="";
+querySnapshot.forEach(doc=>{
+const data=doc.data();
+html+=`
+<div class="card">
+<div class="prompt-title">${data.title}</div>
+<div class="category">${data.category}</div>
+<div>${data.text}</div>
+</div>`;
+});
+document.getElementById("promptList").innerHTML=html;
 }
 
 </script>
+
 </body>
 </html>
